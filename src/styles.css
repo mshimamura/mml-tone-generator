@@ -1,0 +1,61 @@
+:root { color-scheme: light dark; font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #10131c; color: #e8eaf2; }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 1.7rem; margin: 8px 0; }
+h2 { font-size: 1.15rem; border-bottom: 1px solid #39405c; padding-bottom: 6px; margin-top: 32px; }
+section { margin-bottom: 8px; }
+.note { color: #a8aec4; font-size: .9rem; }
+code { background: #232842; padding: 0 5px; border-radius: 4px; }
+textarea, input, button, select { font: inherit; }
+textarea, input[type="number"], input:not([type]) {
+  background: #1a1f33; color: inherit; border: 1px solid #39405c; border-radius: 8px; padding: 8px;
+}
+.field { display: block; margin: 10px 0; }
+.field span { display: block; margin-bottom: 6px; font-weight: 600; }
+.field textarea { width: 100%; }
+button {
+  background: #232842; color: inherit; border: 1px solid #46507a; border-radius: 8px;
+  padding: 8px 14px; cursor: pointer;
+}
+button:hover { background: #2b3255; }
+button.primary { background: #4f6df5; border-color: #4f6df5; color: #fff; font-weight: 700; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chip { border-radius: 999px; padding: 6px 12px; font-size: .9rem; }
+.chip.active { background: #4f6df5; color: #fff; border-color: #4f6df5; }
+.sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 20px; margin: 12px 0; }
+.slider-row { display: grid; grid-template-columns: 4.5em 1fr 2.5em; align-items: center; gap: 8px; }
+.row { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+.row.wrap { flex-wrap: wrap; }
+.seed { width: 8em; }
+.intent { background: #1a1f33; border: 1px solid #39405c; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.intent ul { margin: 6px 0 0; padding-left: 1.2em; }
+.candidates { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+.candidate { text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 12px; }
+.candidate.active { border-color: #8fb0ff; background: #2b3560; }
+.candidate small { color: #a8aec4; }
+.keyboard { display: flex; gap: 2px; margin: 14px 0; user-select: none; touch-action: none; }
+.key { flex: 1; height: 110px; background: #f2f3f8; color: #333; border: 1px solid #999; border-radius: 0 0 6px 6px; padding: 0; font-size: .7rem; display: flex; align-items: flex-end; justify-content: center; }
+.key.black { background: #22242e; color: #ccc; height: 72px; flex: .65; margin: 0 -6px; z-index: 1; }
+.key.active { background: #8fb0ff; }
+.ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+fieldset { border: 1px solid #39405c; border-radius: 8px; }
+legend { font-weight: 700; padding: 0 6px; }
+.param { display: grid; grid-template-columns: 5.2em 1fr 4em; align-items: center; gap: 8px; margin: 4px 0; }
+.param small { color: #a8aec4; }
+.changed { color: #ffd479; }
+.changed input { border-color: #ffd479; }
+.al-diagram { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.op-box { border: 1px solid #46507a; border-radius: 8px; padding: 6px 10px; background: #1a1f33; }
+.op-box.carrier { border-color: #8fb0ff; background: #26315c; }
+.al-text { color: #a8aec4; }
+.preview { background: #0a0d16; border: 1px solid #39405c; border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 1rem; line-height: 1.5; }
+.file-label { background: #232842; border: 1px solid #46507a; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.saved { list-style: none; padding: 0; }
+.saved li { display: flex; gap: 10px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+.saved span { color: #a8aec4; font-size: .9rem; }
+.status { position: sticky; bottom: 0; background: #1d2440; border: 1px solid #39405c; border-radius: 8px; padding: 10px 14px; }
+footer { color: #a8aec4; font-size: .9rem; margin-top: 24px; }
+@media (max-width: 640px) { .key { height: 84px; } .key.black { height: 56px; } }

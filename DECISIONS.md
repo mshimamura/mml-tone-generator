@@ -54,8 +54,8 @@
 
 ## ライセンス（決定済み）
 
-- 公開リポジトリは **Sim-MAC/mml-tone-generator**（公開）。
-- 独自コードは **MIT License**（著作権者 Sim-MAC、2026年）。`LICENSE` ファイルを配置済み。
+- 公開リポジトリは **mshimamura/mml-tone-generator**（公開）。
+- 独自コードは **MIT License**（著作権者 M.Shimamura、2026年）。`LICENSE` ファイルを配置済み。
 - 第三者コンポーネントは各ライセンスに従う（[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)）。
 - 第三者の音色データ・GPLコード（mucomDotNET / MDSound 等）は同梱していない。
   FMエンジンとルール辞書は独自実装。

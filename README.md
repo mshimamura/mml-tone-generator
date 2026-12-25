@@ -3,7 +3,7 @@
 日本語で書いた音色のイメージから、YM2608 (OPNA) 4オペレータFM音色のパラメータ候補を生成し、
 ブラウザでその場で試聴して、mucomDotNET の `.muc` 音色定義としてコピペできる静的Webアプリです。
 
-公開先（予定）: https://sim-mac.github.io/mml-tone-generator/
+公開先（予定）: https://mshimamura.github.io/mml-tone-generator/
 
 ## 使い方
 
@@ -60,7 +60,7 @@ rm -rf docs-dist && cp -r dist docs-dist   # docs/ は設計資料で使用中�
 
 ## ライセンス
 
-本アプリの独自コードは [MIT License](LICENSE)（Copyright (c) 2026 Sim-MAC）です。
+本アプリの独自コードは [MIT License](LICENSE)（Copyright (c) 2026 M.Shimamura）です。
 第三者コンポーネント（React、Vite 等）はそれぞれのライセンスに従います。
 一覧は [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) を参照してください。
 生成された音色パラメータやMML断片の利用条件は、本ライセンスでは制限しません。

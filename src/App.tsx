@@ -255,7 +255,7 @@ export default function App() {
         <p>音色のイメージを日本語で書くと、YM2608 (OPNA) 4オペレータFMのパラメータ候補を作ります。
           その場で試聴して、mucomDotNET の <code>.muc</code> 音色定義としてコピペできます。</p>
         <p className="note">生成はルールベース（外部AI不使用）で、入力は端末内でのみ処理されます。
-          試聴は実機の近似で、完全再現ではありません。</p>
+          試聴はymfmによるYM2608エミュレーションです（SSG・リズム・ADPCMは対象外）。</p>
       </header>
 
       <section aria-labelledby="gen-h">
@@ -447,7 +447,7 @@ export default function App() {
 
       <p className="status" role="status" aria-live="polite">{status}</p>
       <footer>
-        <p>対象: YM2608 (OPNA) / mucomDotNET の .muc 音色定義。試聴エンジンは独自実装の近似です。
+        <p>対象: YM2608 (OPNA) / mucomDotNET の .muc 音色定義。試聴エンジンは ymfm (BSD-3-Clause) のYM2608コアをWebAssembly化したものです。
           お気に入り・履歴はこの端末のlocalStorageにのみ保存されます。</p>
       </footer>
     </main>

@@ -3,7 +3,7 @@
 日本語で書いた音色のイメージから、YM2608 (OPNA) 4オペレータFM音色のパラメータ候補を生成し、
 ブラウザでその場で試聴して、mucomDotNET の `.muc` 音色定義としてコピペできる静的Webアプリです。
 
-公開先（予定）: https://mshimamura.github.io/mml-tone-generator/
+公開先: https://mshimamura.github.io/mml-tone-generator/
 
 ## 使い方
 
@@ -23,8 +23,11 @@
 - 生成は**ルールベース**です。外部AI・外部APIは使っておらず、入力文は端末内でのみ処理され、
   外部へ送信されません。その代わり、辞書にない表現は解釈できません
   （その場合は用途とスライダーのみで生成し、その旨を表示します）。
-- 試聴は独自実装のFMシンセによる**近似**で、YM2608実機や mml2vgm / mucomDotNET の
-  レンダリングと完全には一致しません。最終確認は実際のMML環境で鳴らしてください。
+- 試聴は [ymfm](https://github.com/aaronsgiles/ymfm)（BSD-3-Clause）のYM2608コアを
+  WebAssembly化し、AudioWorkletで駆動しています。FM 6チャンネルのみで、SSG・リズム・
+  ADPCMは対象外です。エミュレーションのため実機や mml2vgm / mucomDotNET の
+  レンダリングと完全には一致しません。WASMが使えない環境では独自実装の近似FMへ
+  フォールバックします。最終確認は実際のMML環境で鳴らしてください。
 - 出力形式は mucomDotNET の `.muc` 音色定義
   （`@番号` / `FB,AL` / `AR,DR,SR,RR,SL,TL,KS,ML,DT` ×4行）です。
   他のMMLドライバ（.gwi 等）の形式には対応していません。
@@ -37,6 +40,7 @@ npm install
 npm run dev     # 開発サーバー
 npm test        # vitest（生成・出力・FM較正の回帰テスト）
 npm run build   # dist/ へ静的ビルド（base './' でサブパス配信対応）
+# WASM再ビルド（wasi-sdk が必要）: WASI_SDK=/path/to/wasi-sdk bash native/build-wasm.sh
 ```
 
 設計資料は [docs/spec/](docs/spec/) にあります。確定した前提は [DECISIONS.md](DECISIONS.md) を参照してください。

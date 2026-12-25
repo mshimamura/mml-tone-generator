@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { REGRESSION_PATCH, renderNote } from '../src/core/fmCore';
+import { keyOffWrite, noteOnWrites } from '../src/core/ym2608';
 
 // Harmonic ratio measurement: Hann window + DFT peak search within ±1.5%
 // of each harmonic (detuned carriers shift peaks slightly off exact k*f0).
@@ -56,30 +57,38 @@ describe('FM core calibration', () => {
     const after = rms(samples, 48000, 0.65, 0.75);
     expect(after / before).toBeLessThan(0.05);
   });
-  it('AudioWorklet file renders the same profile', () => {
-    const code = readFileSync(new URL('../public/fm-worklet.js', import.meta.url), 'utf8');
-    let ProcessorClass: (new () => {
-      port: { onmessage: ((e: { data: unknown }) => void) | null };
-      process: (i: unknown, o: Float32Array[][]) => boolean;
-    }) | null = null;
-    const sandbox = {
-      sampleRate: 48000,
-      AudioWorkletProcessor: class { port = { onmessage: null as ((e: { data: unknown }) => void) | null }; },
-      registerProcessor: (_name: string, cls: typeof ProcessorClass) => { ProcessorClass = cls; },
+  it('ymfm YM2608 WASM renders the same profile', async () => {
+    const bytes = Buffer.from(readFileSync(new URL('../public/ym2608.wasm.b64', import.meta.url), 'utf8'), 'base64');
+    const module = await WebAssembly.compile(bytes);
+    const wasi = { fd_close: () => 0, fd_seek: () => 0, fd_write: () => 0 };
+    const instance = await WebAssembly.instantiate(module, { wasi_snapshot_preview1: wasi });
+    const ex = instance.exports as unknown as {
+      _initialize: () => void;
+      ym_init: (sr: number) => void;
+      ym_write: (port: number, addr: number, data: number) => void;
+      ym_buffer: () => number;
+      ym_render: (frames: number) => void;
+      memory: WebAssembly.Memory;
     };
-    new Function('sampleRate', 'AudioWorkletProcessor', 'registerProcessor', code)(
-      sandbox.sampleRate, sandbox.AudioWorkletProcessor, sandbox.registerProcessor);
-    expect(ProcessorClass).not.toBeNull();
-    const proc = new ProcessorClass!();
-    proc.port.onmessage!({ data: { type: 'setVoice', voice: REGRESSION_PATCH } });
-    proc.port.onmessage!({ data: { type: 'noteOn', key: 'test', midi: 76, velocity: 1 } });
-    const total = 128 * 188;
+    ex._initialize();
+    ex.ym_init(48000);
+    for (const [port, addr, data] of noteOnWrites(REGRESSION_PATCH, 0, 76, 1)) {
+      ex.ym_write(port, addr, data);
+    }
+    const total = 48000;
     const out = new Float32Array(total);
-    for (let pos = 0; pos < total; pos += 128) {
-      const block = [new Float32Array(128), new Float32Array(128)];
-      proc.process([], [block]);
-      out.set(block[0], pos);
+    for (let pos = 0; pos < total; pos += 1024) {
+      const n = Math.min(1024, total - pos);
+      if (pos === 24576) {
+        const [port, addr, data] = keyOffWrite(0);
+        ex.ym_write(port, addr, data);
+      }
+      ex.ym_render(n);
+      const buf = new Float32Array(ex.memory.buffer, ex.ym_buffer(), n * 2);
+      for (let i = 0; i < n; i++) out[pos + i] = buf[i * 2];
     }
     expectRegressionProfile(out, 48000);
+    // release after key-off at ~0.51s decays to near silence
+    expect(rms(out, 48000, 0.9, 1.0)).toBeLessThan(0.001);
   });
 });

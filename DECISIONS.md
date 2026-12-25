@@ -19,14 +19,21 @@
 
 ## 試聴エンジン
 
-- 独自実装の位相変調FM。AudioWorklet（`public/fm-worklet.js`）でサンプル単位に合成し、
-  使えない環境では同じFMコア（`src/core/fmCore.ts`）のオフライン描画へフォールバックする。
+- ymfm（BSD-3-Clause、Aaron Giles）のYM2608コアをWebAssembly化し
+  （`native/ymfm/` にソース同梱、`native/build-wasm.sh` でビルド）、
+  AudioWorklet（`public/ymfm-worklet.js`）で駆動する。レジスタ変換は
+  `src/core/ym2608.ts`（OP順序 0/8/4/12、DTはチップ表記と同一、ベロシティは
+  キャリアTL加算）。FM 6チャンネルのみでSSG・リズム・ADPCMは対象外。
+  mucomDotNET/MDSound（GPL-3.0）のWASM化は、Pages配信がバイナリ配布となり
+  MIT維持ができないため採用しない（2026-12-25決定）。
+  WASMが使えない環境では独自実装の位相変調FMコア（`src/core/fmCore.ts`）の
+  オフライン描画へフォールバックする。
 - 較正定数は `src/core/fmCore.ts` の `CAL` に集約:
   TL 0.75dB/stepで変調指数、SL 3dB/step、DR/SRは4ステップで倍速のdBリニア減衰、
   KSで高音ほど速く、RR7≈126dB/s、DT最大±9セント級、FBはOP1エンベロープ追従。
 - 回帰基準パッチ「夕日の遊園地」（FB4 AL4）でE5を鳴らしたときの倍音比・減衰を
-  `tests/fm.test.ts` で数値テストする（TSコアとWorkletファイルの両方）。
-  試聴は近似であり実機完全再現ではない旨をUIとREADMEに明記する。
+  `tests/fm.test.ts` で数値テストする（フォールバック用TSコアとymfm WASMの両方）。
+  試聴はエミュレーションであり実機完全再現ではない旨をUIとREADMEに明記する。
 
 ## 演奏入力
 

@@ -3,3 +3,6 @@ dist/
 docs-dist/
 *.local
 .DS_Store
+
+# built by native/build-wasm.sh; the .b64 is what gets committed/served
+public/ym2608.wasm
